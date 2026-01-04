@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Room Booking Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1>Meeting Room Booking Portal</h1>
+                    <h2>Login</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <p class="auth-link">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                    </form>
+                    <div id="login-error" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signup-page" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1>Meeting Room Booking Portal</h1>
+                    <h2>Sign Up (Employee)</h2>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Official Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-department">Department</label>
+                            <input type="text" id="signup-department" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                        <p class="auth-link">Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </form>
+                    <div id="signup-error" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Dashboard -->
+        <div id="employee-dashboard" class="page hidden">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2>Employee Dashboard</h2>
+                    <div class="nav-user">
+                        <span id="employee-name"></span>
+                        <button id="employee-logout" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </nav>
+            <div class="container">
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="rooms">Available Rooms</button>
+                    <button class="tab-btn" data-tab="book">Book Room</button>
+                    <button class="tab-btn" data-tab="my-bookings">My Bookings</button>
+                </div>
+
+                <!-- Rooms Tab -->
+                <div id="rooms-tab" class="tab-content active">
+                    <h3>Available Meeting Rooms</h3>
+                    <div id="rooms-list" class="rooms-grid"></div>
+                </div>
+
+                <!-- Book Room Tab -->
+                <div id="book-tab" class="tab-content">
+                    <h3>Book a Meeting Room</h3>
+                    <form id="booking-form" class="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-room">Room</label>
+                                <select id="booking-room" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-date">Date</label>
+                                <input type="date" id="booking-date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-start-time">Start Time</label>
+                                <input type="time" id="booking-start-time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-duration">Duration (minutes)</label>
+                                <input type="number" id="booking-duration" min="15" step="15" value="60" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-purpose">Purpose</label>
+                            <textarea id="booking-purpose" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+                    </form>
+                    <div id="booking-error" class="error-message"></div>
+                    <div id="booking-success" class="success-message"></div>
+                </div>
+
+                <!-- My Bookings Tab -->
+                <div id="my-bookings-tab" class="tab-content">
+                    <h3>My Bookings</h3>
+                    <div id="my-bookings-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOD Dashboard -->
+        <div id="hod-dashboard" class="page hidden">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2>HOD Dashboard</h2>
+                    <div class="nav-user">
+                        <span id="hod-name"></span>
+                        <button id="hod-logout" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </nav>
+            <div class="container">
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="pending">Pending Approvals</button>
+                    <button class="tab-btn" data-tab="schedule">Room Schedule</button>
+                </div>
+
+                <!-- Pending Approvals Tab -->
+                <div id="pending-tab" class="tab-content active">
+                    <h3>Pending Booking Requests</h3>
+                    <div id="pending-bookings-list"></div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div id="schedule-tab" class="tab-content">
+                    <h3>Room Schedule</h3>
+                    <div class="form-group">
+                        <label for="schedule-date">Select Date</label>
+                        <input type="date" id="schedule-date" required>
+                        <button id="load-schedule" class="btn btn-primary">Load Schedule</button>
+                    </div>
+                    <div id="schedule-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
