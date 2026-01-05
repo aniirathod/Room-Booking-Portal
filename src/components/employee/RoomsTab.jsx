@@ -21,7 +21,7 @@ const RoomsTab = () => {
   };
 
   if (loading) {
-    return <div>Loading rooms...</div>;
+    return <div className="loading">Loading rooms...</div>;
   }
 
   if (rooms.length === 0) {
@@ -33,16 +33,13 @@ const RoomsTab = () => {
   }
 
   return (
-    <div>
-      <h3>Available Meeting Rooms</h3>
-      <div className="rooms-grid">
+    <div className="rooms-grid">
         {rooms.map((room) => (
           <div key={room._id} className="room-card">
             <h4>{room.name}</h4>
             <p>Capacity: {room.capacity} people</p>
           </div>
         ))}
-      </div>
     </div>
   );
 };

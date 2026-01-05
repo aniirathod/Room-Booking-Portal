@@ -12,7 +12,6 @@ const ScheduleTab = () => {
 
   const loadSchedule = async () => {
     if (!date) {
-      alert('Please select a date');
       return;
     }
 
@@ -40,10 +39,9 @@ const ScheduleTab = () => {
 
   return (
     <div>
-      <h3>Room Schedule</h3>
-      <div className="form-group" style={{ maxWidth: '400px', marginBottom: '20px' }}>
+      <div className="form-group" style={{ maxWidth: '500px', marginBottom: '24px' }}>
         <label htmlFor="schedule-date">Select Date</label>
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end' }}>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end' }}>
           <input
             type="date"
             id="schedule-date"
@@ -59,7 +57,7 @@ const ScheduleTab = () => {
       </div>
 
       {loading ? (
-        <div>Loading schedule...</div>
+        <div className="loading">Loading schedule...</div>
       ) : bookings.length === 0 ? (
         <div className="empty-state">
           <h4>No bookings for this date</h4>
@@ -68,34 +66,36 @@ const ScheduleTab = () => {
         <div>
           {Object.entries(groupedBookings).map(([roomName, roomBookings]) => (
             <div key={roomName} className="booking-card" style={{ marginBottom: '20px' }}>
-              <h4 style={{ color: '#667eea', marginBottom: '15px' }}>{roomName}</h4>
+              <h4 style={{ marginBottom: '16px', fontWeight: 600 }}>{roomName}</h4>
               {roomBookings.map((booking) => (
                 <div
                   key={booking._id}
+                  className="card"
                   style={{
-                    padding: '10px',
-                    background: '#f8f9fa',
-                    borderRadius: '8px',
-                    marginBottom: '10px'
+                    padding: '16px',
+                    marginBottom: '12px',
+                    background: 'var(--bg-elevated)'
                   }}
                 >
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
-                      alignItems: 'center'
+                      alignItems: 'center',
+                      marginBottom: '8px'
                     }}
                   >
                     <div>
-                      <strong>{booking.userId.fullName}</strong> ({booking.userId.department})
-                      <br />
-                      <small style={{ color: '#666' }}>
-                        {booking.startTime} - {booking.endTime}
-                      </small>
+                      <div style={{ fontWeight: 500, marginBottom: '4px' }}>
+                        {booking.userId.fullName}
+                      </div>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                        {booking.userId.department} • {booking.startTime} - {booking.endTime}
+                      </div>
                     </div>
                     <span className="status-badge status-approved">{booking.status}</span>
                   </div>
-                  <div style={{ marginTop: '8px', color: '#666', fontSize: '14px' }}>
+                  <div style={{ fontSize: '14px', color: 'var(--text-secondary)', marginTop: '8px' }}>
                     {booking.purpose}
                   </div>
                 </div>
@@ -109,4 +109,3 @@ const ScheduleTab = () => {
 };
 
 export default ScheduleTab;
-

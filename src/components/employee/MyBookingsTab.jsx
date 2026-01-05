@@ -21,7 +21,7 @@ const MyBookingsTab = () => {
   };
 
   if (loading) {
-    return <div>Loading bookings...</div>;
+    return <div className="loading">Loading bookings...</div>;
   }
 
   if (bookings.length === 0) {
@@ -34,9 +34,7 @@ const MyBookingsTab = () => {
   }
 
   return (
-    <div>
-      <h3>My Bookings</h3>
-      <div className="bookings-list">
+    <div className="bookings-list">
         {bookings.map((booking) => (
           <div key={booking._id} className="booking-card">
             <div className="booking-header">
@@ -71,7 +69,6 @@ const MyBookingsTab = () => {
             </div>
           </div>
         ))}
-      </div>
     </div>
   );
 };

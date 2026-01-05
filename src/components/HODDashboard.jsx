@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import Sidebar from './Sidebar';
 import PendingApprovalsTab from './hod/PendingApprovalsTab';
 import ScheduleTab from './hod/ScheduleTab';
 
@@ -18,41 +19,25 @@ const HODDashboard = () => {
     return null;
   }
 
+  const tabs = [
+    { id: 'pending', label: 'Pending Approvals' },
+    { id: 'schedule', label: 'Room Schedule' }
+  ];
+
   return (
-    <>
-      <nav className="navbar">
-        <div className="nav-content">
-          <h2>HOD Dashboard</h2>
-          <div className="nav-user">
-            <span>{user.fullName}</span>
-            <button className="btn btn-secondary" onClick={handleLogout}>
-              Logout
-            </button>
-          </div>
-        </div>
-      </nav>
-      <div className="container">
-        <div className="dashboard-tabs">
-          <button
-            className={`tab-btn ${activeTab === 'pending' ? 'active' : ''}`}
-            onClick={() => setActiveTab('pending')}
-          >
-            Pending Approvals
-          </button>
-          <button
-            className={`tab-btn ${activeTab === 'schedule' ? 'active' : ''}`}
-            onClick={() => setActiveTab('schedule')}
-          >
-            Room Schedule
-          </button>
+    <div className="main-layout">
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} tabs={tabs} />
+      <div className="main-content">
+        <div className="page-header">
+          <h1>HOD Dashboard</h1>
+          <p>Review and manage meeting room bookings</p>
         </div>
 
         {activeTab === 'pending' && <PendingApprovalsTab />}
         {activeTab === 'schedule' && <ScheduleTab />}
       </div>
-    </>
+    </div>
   );
 };
 
 export default HODDashboard;
-

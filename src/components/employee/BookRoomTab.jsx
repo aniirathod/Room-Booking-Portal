@@ -77,8 +77,7 @@ const BookRoomTab = ({ onBookingSuccess }) => {
   };
 
   return (
-    <div>
-      <h3>Book a Meeting Room</h3>
+    <>
       <form className="booking-form" onSubmit={handleSubmit}>
         <div className="form-row">
           <div className="form-group">
@@ -154,7 +153,7 @@ const BookRoomTab = ({ onBookingSuccess }) => {
       </form>
       {error && <div className="error-message show">{error}</div>}
       {success && <div className="success-message show">{success}</div>}
-    </div>
+    </>
   );
 };
 

@@ -47,7 +47,7 @@ const PendingApprovalsTab = () => {
   };
 
   if (loading) {
-    return <div>Loading pending bookings...</div>;
+    return <div className="loading">Loading pending bookings...</div>;
   }
 
   if (bookings.length === 0) {
@@ -60,9 +60,7 @@ const PendingApprovalsTab = () => {
   }
 
   return (
-    <div>
-      <h3>Pending Booking Requests</h3>
-      <div className="bookings-list">
+    <div className="bookings-list">
         {bookings.map((booking) => (
           <div key={booking._id} className="booking-card">
             <div className="booking-header">
@@ -111,7 +109,6 @@ const PendingApprovalsTab = () => {
             </div>
           </div>
         ))}
-      </div>
     </div>
   );
 };
